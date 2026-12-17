@@ -7,34 +7,62 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="waiting">
+
+    <!-- Soft hearts floating in the background -->
+    <div class="drift" aria-hidden="true">
+        <span style="--x:6%;  --s:0.9rem; --t:16s; --w:0s">♥</span>
+        <span style="--x:18%; --s:1.4rem; --t:21s; --w:5s">♥</span>
+        <span style="--x:30%; --s:0.8rem; --t:15s; --w:9s">♥</span>
+        <span style="--x:43%; --s:1.2rem; --t:19s; --w:2s">♥</span>
+        <span style="--x:55%; --s:1rem;   --t:23s; --w:11s">♥</span>
+        <span style="--x:67%; --s:1.6rem; --t:18s; --w:7s">♥</span>
+        <span style="--x:78%; --s:0.9rem; --t:20s; --w:3s">♥</span>
+        <span style="--x:90%; --s:1.3rem; --t:17s; --w:13s">♥</span>
+    </div>
+
     <div class="container opening">
         <h1 id="heroText" class="hero">Hi, Birthday Boy!</h1>
-        <button id="nextButton" class="late">Next</button>
+
+        <div class="ornament late" style="--d:2.8s" aria-hidden="true"><span></span>♥<span></span></div>
+
+        <p class="subtitle late" style="--d:3.4s">today is all about you</p>
+
+        <button id="nextButton" class="late" style="--d:4.2s">Next</button>
     </div>
 
     <!-- "Tap to begin" screen: this first tap is what allows the music to play.
          If you don't want music, delete this block, the class="waiting" on <body>,
-         and the second <script> block at the bottom. -->
+         and the last <script> block at the bottom. -->
     <div id="gate">
         <button id="enterButton">Tap to begin ♥</button>
         <p>Turn your sound on 🎵</p>
     </div>
 
     <script>
-        /* Splits the title into letters so they can appear one by one */
+        /* Splits the title into words and letters so letters can appear one by one */
         (function () {
             var title = document.getElementById("heroText");
-            var text = title.textContent;
+            var text = title.textContent.trim();
             title.setAttribute("aria-label", text);
             title.textContent = "";
 
-            for (var i = 0; i < text.length; i++) {
-                var span = document.createElement("span");
-                span.setAttribute("aria-hidden", "true");
-                span.style.setProperty("--i", i);
-                span.textContent = text[i] === " " ? "\u00A0" : text[i];
-                title.appendChild(span);
-            }
+            var index = 0;
+            text.split(" ").forEach(function (word, w) {
+                if (w > 0) title.appendChild(document.createTextNode(" "));
+
+                var wrap = document.createElement("span");
+                wrap.className = "word";
+
+                for (var i = 0; i < word.length; i++) {
+                    var ch = document.createElement("span");
+                    ch.className = "ch";
+                    ch.setAttribute("aria-hidden", "true");
+                    ch.style.setProperty("--i", index++);
+                    ch.textContent = word[i];
+                    wrap.appendChild(ch);
+                }
+                title.appendChild(wrap);
+            });
         })();
     </script>
     <script src="script.js"></script>
