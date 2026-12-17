@@ -332,7 +332,7 @@ button:disabled,
     animation: glow 3.6s ease-in-out 3s infinite alternate;
 }
 
-.hero span {
+.hero .ch {
     display: inline-block;
     opacity: 0;
     transform: translateY(18px) scale(0.96);
@@ -376,7 +376,7 @@ body.leaving .container {
 
 @media (prefers-reduced-motion: reduce) {
     .hero,
-    .hero span,
+    .hero .ch,
     .late {
         animation: none;
         opacity: 1;
@@ -452,7 +452,107 @@ body.leaving .container {
 
 /* Animations wait until the gate is tapped */
 .waiting .hero,
-.waiting .hero span,
+.waiting .hero .ch,
 .waiting .late {
     animation-play-state: paused;
+}
+
+
+/* ==========================================================
+   Opening page v2: open scene instead of a boxed card
+   ========================================================== */
+
+/* No frame on the opening page */
+.container.opening {
+    max-width: 760px;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+.container.opening::before,
+.container.opening::after {
+    display: none;
+}
+
+/* Bigger title, words never break in the middle */
+.container.opening .hero {
+    margin-bottom: 0;
+    font-size: clamp(2.8rem, 11vw, 5rem);
+    line-height: 1.1;
+}
+
+.hero .word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* Thin line with a heart in the middle */
+.ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: min(280px, 70%);
+    margin: 1.8rem auto 1.5rem;
+    color: var(--rose);
+}
+
+.ornament span {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(216, 164, 143, 0.75));
+}
+
+.ornament span:last-child {
+    transform: scaleX(-1);
+}
+
+.subtitle {
+    margin-bottom: 2.6rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+    color: var(--muted);
+}
+
+/* Each late element can set its own delay with --d */
+.opening .late {
+    animation-delay: var(--d, 3s);
+}
+
+/* Soft hearts drifting up in the background */
+.drift {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.drift span {
+    position: absolute;
+    bottom: -2rem;
+    left: var(--x);
+    font-size: var(--s);
+    color: var(--blush);
+    opacity: 0;
+    animation: driftUp var(--t) linear var(--w) infinite;
+}
+
+@keyframes driftUp {
+    0%   { transform: translate(0, 0); opacity: 0; }
+    15%  { opacity: 0.35; }
+    85%  { opacity: 0.2; }
+    100% { transform: translate(26px, -105vh); opacity: 0; }
+}
+
+.waiting .drift span {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .drift {
+        display: none;
+    }
 }
