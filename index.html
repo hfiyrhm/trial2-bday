@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="waiting">
+    <div class="container opening">
+        <h1 id="heroText" class="hero">Hi, Birthday Boy!</h1>
+        <button id="nextButton" class="late">Next</button>
+    </div>
+
+    <!-- "Tap to begin" screen: this first tap is what allows the music to play.
+         If you don't want music, delete this block, the class="waiting" on <body>,
+         and the second <script> block at the bottom. -->
+    <div id="gate">
+        <button id="enterButton">Tap to begin ♥</button>
+        <p>Turn your sound on 🎵</p>
+    </div>
+
+    <script>
+        /* Splits the title into letters so they can appear one by one */
+        (function () {
+            var title = document.getElementById("heroText");
+            var text = title.textContent;
+            title.setAttribute("aria-label", text);
+            title.textContent = "";
+
+            for (var i = 0; i < text.length; i++) {
+                var span = document.createElement("span");
+                span.setAttribute("aria-hidden", "true");
+                span.style.setProperty("--i", i);
+                span.textContent = text[i] === " " ? "\u00A0" : text[i];
+                title.appendChild(span);
+            }
+        })();
+    </script>
+    <script src="script.js"></script>
+    <script>
+        /* Tap to begin: start the music, then let the animation play */
+        document.getElementById("enterButton").addEventListener("click", function () {
+            if (window.birthdayMusic) window.birthdayMusic.start();
+            document.body.classList.remove("waiting");
+            document.getElementById("gate").classList.add("gone");
+        });
+    </script>
+</body>
+</html>
